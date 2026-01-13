@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный финансовый трекер</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icons/icon-192x192.png">
+    <meta name="theme-color" content="#4CAF50">
+</head>
+<body>
+    <div id="app">
+        <!-- Экран авторизации -->
+        <div id="auth-screen" class="screen active">
+            <div class="container">
+                <h1>Личный финансовый трекер</h1>
+                <div class="form-container">
+                    <div class="tabs">
+                        <button id="login-tab" class="tab active">Вход</button>
+                        <button id="register-tab" class="tab">Регистрация</button>
+                    </div>
+                    
+                    <form id="login-form" class="form active">
+                        <input type="email" id="login-email" placeholder="Email" required>
+                        <input type="password" id="login-password" placeholder="Пароль" required>
+                        <button type="submit">Войти</button>
+                    </form>
+                    
+                    <form id="register-form" class="form">
+                        <input type="email" id="register-email" placeholder="Email" required>
+                        <input type="password" id="register-password" placeholder="Пароль" required>
+                        <button type="submit">Зарегистрироваться</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Главный экран -->
+        <div id="main-screen" class="screen">
+            <header>
+                <h1>Финансы</h1>
+                <div class="header-actions">
+                    <button id="logout-btn">Выход</button>
+                </div>
+            </header>
+            
+            <div class="container">
+                <!-- Сводка -->
+                <section class="summary">
+                    <div class="balance-card">
+                        <h3>Баланс</h3>
+                        <p id="balance">0 ₽</p>
+                    </div>
+                    <div class="income-card">
+                        <h3>Доходы</h3>
+                        <p id="total-income">0 ₽</p>
+                    </div>
+                    <div class="expense-card">
+                        <h3>Расходы</h3>
+                        <p id="total-expense">0 ₽</p>
+                    </div>
+                </section>
+                
+                <!-- Фильтры -->
+                <section class="filters">
+                    <select id="category-filter">
+                        <option value="">Все категории</option>
+                        <option value="Еда">Еда</option>
+                        <option value="Транспорт">Транспорт</option>
+                        <option value="Развлечения">Развлечения</option>
+                        <option value="Жилье">Жилье</option>
+                        <option value="Здоровье">Здоровье</option>
+                        <option value="Образование">Образование</option>
+                        <option value="Зарплата">Зарплата</option>
+                        <option value="Инвестиции">Инвестиции</option>
+                    </select>
+                    <input type="month" id="date-filter" value="">
+                </section>
+                
+                <!-- График -->
+                <section class="chart-section">
+                    <canvas id="finance-chart"></canvas>
+                </section>
+                
+                <!-- Кнопка добавления -->
+                <button id="add-transaction-btn" class="fab">+</button>
+                
+                <!-- Список транзакций -->
+                <section class="transactions">
+                    <h2>Транзакции</h2>
+                    <ul id="transactions-list"></ul>
+                </section>
+            </div>
+        </div>
+        
+        <!-- Модальное окно транзакции -->
+        <div id="transaction-modal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2 id="modal-title">Новая транзакция</h2>
+                <form id="transaction-form">
+                    <input type="hidden" id="transaction-id">
+                    <select id="transaction-type" required>
+                        <option value="income">Доход</option>
+                        <option value="expense">Расход</option>
+                    </select>
+                    <input type="number" id="transaction-amount" placeholder="Сумма" step="0.01" required>
+                    <select id="transaction-category" required>
+                        <option value="">Выберите категорию</option>
+                        <optgroup label="Расходы">
+                            <option value="Еда">Еда</option>
+                            <option value="Транспорт">Транспорт</option>
+                            <option value="Развлечения">Развлечения</option>
+                            <option value="Жилье">Жилье</option>
+                            <option value="Здоровье">Здоровье</option>
+                            <option value="Образование">Образование</option>
+                        </optgroup>
+                        <optgroup label="Доходы">
+                            <option value="Зарплата">Зарплата</option>
+                            <option value="Инвестиции">Инвестиции</option>
+                            <option value="Подарки">Подарки</option>
+                            <option value="Другое">Другое</option>
+                        </optgroup>
+                    </select>
+                    <input type="date" id="transaction-date" required>
+                    <textarea id="transaction-description" placeholder="Описание"></textarea>
+                    <button type="submit">Сохранить</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/components/auth.js"></script>
+    <script src="js/components/transactions.js"></script>
+    <script src="js/components/charts.js"></script>
+    <script src="js/app.js"></script>
+    
+    <!-- Регистрация Service Worker -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/service-worker.js')
+                    .then(registration => console.log('SW registered'))
+                    .catch(error => console.log('SW registration failed'));
+            });
+        }
+    </script>
+</body>
+</html>
